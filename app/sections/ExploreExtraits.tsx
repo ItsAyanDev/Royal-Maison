@@ -156,7 +156,7 @@ function ExploreExtraits() {
             className="group relative w-full min-h-[380px] sm:min-h-[450px] lg:min-h-full overflow-hidden border border-gold/20"
           >
             <Image
-              src="/products/royal-oud.webp"
+              src="/images/products/royal-oud.webp"
               alt="Signature Royal Oud"
               fill
               sizes="(max-width: 1024px) 100vw, 33vw"
@@ -201,7 +201,7 @@ function ExploreExtraits() {
                 className="group relative w-full h-full overflow-hidden"
               >
                 <Image
-                  src={"/products/privet-reserve.webp"}
+                  src={"/images/products/privet-reserve.webp"}
                   alt="imageattar"
                   fill
                   className="object-cover group-hover:scale-105 transition-transform duration-700"
@@ -223,7 +223,7 @@ function ExploreExtraits() {
                 className="group relative w-full h-full overflow-hidden"
               >
                 <Image
-                  src={"/products/amber-souverain.webp"}
+                  src={"/images/products/amber-souverain.webp"}
                   alt="imageattar"
                   fill
                   className="object-cover group-hover:scale-105 transition-transform duration-700"
