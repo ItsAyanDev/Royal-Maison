@@ -6,7 +6,7 @@ export const content = [
         title: "Liquid Gold. Timeless Spirit.",
         subTitle: "Pure Cambodian and Indian agarwood distilled with smoked amber, rose, and warm cedarwood. A scent of royalty that lingers.",
         btnText: "EXPLORE ROYAL OUD",
-        ctaHref: "/",
+        ctaHref: "/collections/royal-oud",
     },
     {
         id: 2,
@@ -15,7 +15,7 @@ export const content = [
         title: "Quiet Mystery. Rich Warmth.",
         subTitle: "Rich saffron, dark leather, and vanilla absolute blended into a velvety, mysterious oriental masterpiece for the evening.",
         btnText: "DISCOVER AMBER COLLECTION",
-        ctaHref: "/",
+        ctaHref: "/collections/oriental-amber",
     },
     {
         id: 3,
@@ -24,7 +24,7 @@ export const content = [
         title: "Crafted in Shadows.",
         subTitle: "Limited edition small-batch Extraits de Parfum, hand-bottled and matured in French oak for unparalleled depth and projection.",
         btnText: "VIEW PRIVATE RESERVE",
-        ctaHref: "/",
+        ctaHref: "/collections/private-reserve",
     },
     {
         id: 4,
@@ -33,9 +33,10 @@ export const content = [
         title: "Pure Essence. Zero Alcohol.",
         subTitle: "Concentrated perfume oils extracted through ancient steam-distillation. Sandalwood, white musk, and blooming Taif rose.",
         btnText: "EXPLORE PURE ATTARS",
-        ctaHref: "/",
+        ctaHref: "/collections/pure-attars",
     },
 ];
+
 export const perfumes = [
     {
         id: 1,
@@ -43,7 +44,7 @@ export const perfumes = [
         notes: "Rich Cambodian agarwood, smoked cedar, and warm tobacco.",
         size: "50ml",
         price: "$245",
-        image: "/products/royal-oud.webp",
+        image: "/images/products/royal-oud.webp",
         href: "/collections/royal-oud",
     },
     {
@@ -52,7 +53,7 @@ export const perfumes = [
         notes: "Bergamot, rare amber, and frankincense with fresh sea notes.",
         size: "50ml",
         price: "$220",
-        image: "/products/blue-oriental.webp",
+        image: "/images/products/blue-oriental.webp",
         href: "/collections/oriental-amber",
     },
     {
@@ -61,7 +62,7 @@ export const perfumes = [
         notes: "Madagascar vanilla, warm benzoin, and rich saffron resin.",
         size: "50ml",
         price: "$230",
-        image: "/products/amber-souverain.webp",
+        image: "/images/products/amber-souverain.webp",
         href: "/collections/pure-attars",
     },
     {
@@ -70,10 +71,20 @@ export const perfumes = [
         notes: "Aged oakwood, dark leather, and smoked black musk.",
         size: "50ml",
         price: "$275",
-        image: "/products/privet-reserve.webp",
+        image: "/images/products/privet-reserve.webp",
         href: "/collections/private-reserve",
+    },
+    {
+        id: 5,
+        name: "Bespoke Gift Sets",
+        notes: "Curated discovery coffret featuring five signature extraits and pure attars.",
+        size: "5 x 10ml",
+        price: "$340",
+        image: "/images/products/atelier-archive-bottles.webp",
+        href: "/collections/gift-sets",
     }
 ];
+
 export const NowArrivals = [
     {
         id: 1,
@@ -112,6 +123,7 @@ export const NowArrivals = [
         href: "/new-arrivals",
     },
 ];
+
 export const craftVideos = [
     {
         id: 1,
@@ -142,6 +154,7 @@ export const craftVideos = [
         videoSrc: "/videos/campaign-ad.mp4",
     },
 ];
+
 export const atelierHighlights = [
     {
         num: "01",
@@ -159,6 +172,7 @@ export const atelierHighlights = [
         desc: "Small-batch micro distillations where every single flacon is inspected, filled, and sealed by hand."
     }
 ];
+
 export const newArrivals = [
     {
         id: "rm-na-01",
@@ -287,6 +301,7 @@ export const newArrivals = [
             "A moody contrast of petal-rich rose and cool mineral smoke that feels refined in every season.",
     },
 ];
+
 export const arrivalNotes = [
     {
         id: "note-01",
@@ -307,35 +322,37 @@ export const arrivalNotes = [
         label: "Pure Oil",
         title: "First-Dawn Saffron",
         text: "Concentrated botanical oil without alcohol for close skin wear.",
-        image: "/images/products/Velvet-Saffron.webp",
+        image: "/images/products/nuit-de-saffron-attar.webp",
     },
     {
         id: "note-04",
         label: "Dark Incense",
         title: "Smoked Vetiver",
         text: "Earthy roots and charred incense crafted for bold composure.",
-        image: "/images/products/Santal.webp",
+        image: "/images/products/velours-noir.webp",
     },
     {
         id: "note-05",
         label: "Warm Timber",
         title: "Mysore Sandalwood",
         text: "Smooth creamy wood and sacred myrrh in small collector runs.",
-        image: "/images/products/Smoked.webp",
+        image: "/images/products/bois-d-or-elixir.webp",
     },
     {
         id: "note-06",
         label: "Mineral Floral",
         title: "Ashen Taif Rose",
         text: "Velvet rose petals balanced against cool stone and dark smoke.",
-        image: "/images/products/privet-reserve.webp",
+        image: "/images/products/rose-cendree.webp",
     },
 ];
+
 export const pillars = [
     { num: "01", title: "Small Batch Pour", text: "Numbered runs with unhurried oak resting." },
     { num: "02", title: "High Extrait", text: "Rich concentration built for long sillage." },
     { num: "03", title: "Raw Botanicals", text: "Oud, saffron, amber, and deep woods." },
 ];
+
 export const craftSteps = [
     {
         step: "01",
