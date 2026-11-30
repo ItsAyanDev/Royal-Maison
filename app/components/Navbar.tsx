@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -15,6 +15,24 @@ const fragranceCategories = [
 
 const popularTags = ["Royal Oud", "Blue Oriental", "Pure Attar", "Private Reserve", "Saffron & Musk"];
 
+const searchableFragrances = [
+  { id: 1, name: "Royal Oud", category: "Royal Oud", notes: "Cambodian agarwood, smoked cedar, warm tobacco", price: "$245", image: "/images/products/royal-oud.webp", href: "/collections/royal-oud" },
+  { id: 2, name: "Blue Oriental", category: "Oriental & Amber", notes: "Bergamot, rare amber, frankincense, sea notes", price: "$220", image: "/images/products/blue-oriental.webp", href: "/collections/oriental-amber" },
+  { id: 3, name: "Ambre Souverain", category: "Pure Attars", notes: "Madagascar vanilla, warm benzoin, saffron resin", price: "$230", image: "/images/products/amber-souverain.webp", href: "/collections/pure-attars" },
+  { id: 4, name: "Private Reserve", category: "Private Reserve", notes: "Aged oakwood, dark leather, smoked black musk", price: "$275", image: "/images/products/privet-reserve.webp", href: "/collections/private-reserve" },
+  { id: 5, name: "Sultan Oud Royale", category: "Extrait de Parfum", notes: "Cambodian oud, crimson saffron, charred French oak", price: "$285", image: "/images/products/sultan-oud-royale.webp", href: "/new-arrivals" },
+  { id: 6, name: "Ambre Sacre Reserve", category: "Private Reserve", notes: "Golden labdanum, benzoin Siam, Madagascar vanilla", price: "$310", image: "/images/products/ambre-sacre-reserve.webp", href: "/new-arrivals" },
+  { id: 7, name: "Nuit de Saffron", category: "Pure Attar", notes: "First-dawn saffron, black iris, suede, oud assafi", price: "$195", image: "/images/products/nuit-de-saffron-attar.webp", href: "/new-arrivals" },
+  { id: 8, name: "Velours Noir", category: "Extrait de Parfum", notes: "Dark plum, frankincense, Haitian vetiver, ebony", price: "$260", image: "/images/products/velours-noir.webp", href: "/new-arrivals" },
+  { id: 9, name: "Bois d'Or Elixir", category: "Extrait de Parfum", notes: "Mysore sandalwood, Somali myrrh, tonka bean", price: "$220", image: "/images/products/bois-d-or-elixir.webp", href: "/new-arrivals" },
+  { id: 10, name: "Rose Cendree", category: "Private Reserve", notes: "Taif rose, smoked birch, mineral oud, soft musk", price: "$295", image: "/images/products/rose-cendree.webp", href: "/new-arrivals" },
+  { id: 11, name: "Velvet Saffron", category: "New Arrival", notes: "Saffron threads, dark rose, roasted sandalwood", price: "$240", image: "/images/products/nuit-de-saffron-attar.webp", href: "/new-arrivals" },
+  { id: 12, name: "Nocturne Iris", category: "New Arrival", notes: "Powdery iris root, bergamot peel, smooth cedar", price: "$225", image: "/images/products/velours-noir.webp", href: "/new-arrivals" },
+  { id: 13, name: "Santal Imperial", category: "New Arrival", notes: "Mysore sandalwood, cardamom pod, golden amber", price: "$255", image: "/images/products/bois-d-or-elixir.webp", href: "/new-arrivals" },
+  { id: 14, name: "Smoked Vetiver", category: "New Arrival", notes: "Earthy vetiver root, labdanum resin, dry patchouli", price: "$265", image: "/images/products/sultan-oud-royale.webp", href: "/new-arrivals" },
+  { id: 15, name: "Bespoke Gift Sets", category: "Gift Coffret", notes: "Five signature extraits and pure attars discovery set", price: "$340", image: "/images/products/atelier-archive-bottles.webp", href: "/collections/gift-sets" },
+];
+
 export default function Navbar() {
   const [fragranceOpen, setFragranceOpen] = useState(false);
   const [mobileFragranceOpen, setMobileFragranceOpen] = useState(false);
@@ -22,6 +40,22 @@ export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const pathname = usePathname();
+
+  const filteredFragrances = useMemo(() => {
+    const cleaned = searchQuery.toLowerCase().replace(/&/g, " ").trim();
+    if (!cleaned) return [];
+    const tokens = cleaned.split(/\s+/);
+
+    return searchableFragrances.filter((item) => {
+      const haystack = `${item.name} ${item.category} ${item.notes} ${item.price}`.toLowerCase();
+      return tokens.some((word) => haystack.includes(word));
+    });
+  }, [searchQuery]);
+
+  const closeSearch = () => {
+    setSearchOpen(false);
+    setSearchQuery("");
+  };
 
   return (
     <>
@@ -98,22 +132,62 @@ export default function Navbar() {
       </header>
 
       {searchOpen && (
-        <div onClick={() => setSearchOpen(false)} className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-start justify-center pt-24 sm:pt-28 px-4">
+        <div onClick={closeSearch} className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-start justify-center pt-20 sm:pt-24 px-4">
           <div onClick={(e) => e.stopPropagation()} className="w-full max-w-2xl bg-[#111111] text-white border border-gold/25 shadow-2xl p-6 md:p-8">
             <div className="flex items-center justify-between border-b border-white/15 pb-3">
               <div className="flex items-center gap-3 flex-1">
-                <Search className="w-4 h-4 text-gold" />
-                <input type="text" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} placeholder="Search Royal Maison fragrances, ouds, attars..." className="w-full bg-transparent text-sm text-white placeholder:text-white/40 focus:outline-none" />
+                <Search className="w-4 h-4 text-gold shrink-0" />
+                <input type="text" autoFocus value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} placeholder="Search Royal Maison fragrances, ouds, attars..." className="w-full bg-transparent text-sm text-white placeholder:text-white/40 focus:outline-none" />
+                {searchQuery && (
+                  <button type="button" onClick={() => setSearchQuery("")} className="text-[10px] uppercase tracking-[0.18em] text-white/45 hover:text-gold transition cursor-pointer mr-2">Clear</button>
+                )}
               </div>
-              <button type="button" onClick={() => setSearchOpen(false)} aria-label="Close search" className="w-4 h-4 text-white/50 hover:text-gold transition cursor-pointer"><X /></button>
+              <button type="button" onClick={closeSearch} aria-label="Close search" className="w-4 h-4 text-white/50 hover:text-gold transition cursor-pointer"><X /></button>
             </div>
 
             <div className="flex gap-2 items-center flex-wrap mt-5">
               <h3 className="text-white/50 text-[11px] uppercase tracking-[0.15em]">Popular:</h3>
               {popularTags.map((tag) => (
-                <button onClick={() => setSearchQuery(tag)} type="button" key={tag} className="text-[11px] border py-2 px-3 border-white/20 hover:text-white hover:-translate-y-1 hover:rounded-xs transition-all origin-center duration-200 hover:border-white cursor-pointer">{tag}</button>
+                <button onClick={() => setSearchQuery(tag)} type="button" key={tag} className={`text-[11px] border py-1.5 px-3 transition-all duration-200 cursor-pointer ${searchQuery === tag ? "border-gold text-gold bg-gold/10" : "border-white/20 hover:text-white hover:-translate-y-0.5 hover:border-white"}`}>{tag}</button>
               ))}
             </div>
+
+            {searchQuery.trim() !== "" && (
+              <div className="mt-6 pt-5 border-t border-white/10">
+                <div className="flex items-center justify-between mb-3">
+                  <span className="text-[10px] uppercase tracking-[0.22em] text-gold">Matching Fragrances ({filteredFragrances.length})</span>
+                </div>
+
+                {filteredFragrances.length > 0 ? (
+                  <div className="max-h-72 overflow-y-auto divide-y divide-white/10 pr-1">
+                    {filteredFragrances.map((item) => (
+                      <Link key={item.id} href={item.href} onClick={closeSearch} className="group flex items-center justify-between gap-4 py-3 hover:bg-white/5 px-2 transition">
+                        <div className="flex items-center gap-3.5 min-w-0">
+                          <div className="relative w-12 h-12 shrink-0 border border-white/10 overflow-hidden bg-black">
+                            <Image src={item.image} alt={item.name} fill sizes="48px" className="object-cover group-hover:scale-105 transition duration-300" />
+                          </div>
+                          <div className="min-w-0">
+                            <p className="font-serif text-sm text-white group-hover:text-gold transition truncate">{item.name}</p>
+                            <p className="text-[11px] text-white/50 truncate">{item.notes}</p>
+                            <span className="text-[9px] uppercase tracking-[0.2em] text-gold/80">{item.category}</span>
+                          </div>
+                        </div>
+
+                        <div className="flex items-center gap-3 shrink-0">
+                          <span className="text-xs font-medium text-white/85">{item.price}</span>
+                          <ArrowUpRight className="w-4 h-4 text-white/35 group-hover:text-gold transition" />
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="py-8 text-center">
+                    <p className="font-serif text-base text-white/80">No fragrances matched &ldquo;{searchQuery}&rdquo;</p>
+                    <p className="text-xs text-white/45 mt-1">Try searching for Oud, Amber, Saffron, Attar, or Reserve.</p>
+                  </div>
+                )}
+              </div>
+            )}
           </div>
         </div>
       )}
